@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The First Flight — The Wright Brothers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#bfe7fb;
+    --sky:#8fd3f4;
+    --sky-deep:#1b3a5b;
+    --sun:#ffd45e;
+    --sun-deep:#f7b733;
+    --sand:#ead9a8;
+    --sand-deep:#e2c986;
+    --wood:#d98841;
+    --wood-deep:#b9692a;
+    --grass:#7fb069;
+    --cloud:#fbfcfe;
+    --ink:#173049;
+    --display:'Fredoka', system-ui, sans-serif;
+    --body:'Quicksand', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--sky-top);
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;}
+  p{margin:0 0 1rem;}
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
+    padding:.6rem 1.2rem;
+    background:rgba(143,211,244,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:3px solid rgba(255,255,255,.6);
+  }
+  .brand{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--sky-deep);display:flex;align-items:center;gap:.4rem;}
+  .brand .dot{font-size:1.3rem;}
+  nav.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-left:auto;}
+  .chip{
+    font-family:var(--display);font-weight:500;font-size:.95rem;
+    text-decoration:none;color:var(--sky-deep);
+    background:#fff;border:2px solid #fff;border-radius:999px;
+    padding:.35rem .9rem;transition:transform .15s ease, background .15s ease;
+  }
+  .chip:hover,.chip:focus-visible{transform:translateY(-2px);background:var(--sun);outline:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:88vh;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky) 60%);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:5rem 1.2rem 9rem;
+  }
+  .hero-copy{position:relative;z-index:6;max-width:680px;}
+  .eyebrow{
+    font-family:var(--display);font-weight:600;letter-spacing:.04em;
+    color:var(--sky-deep);background:rgba(255,255,255,.7);
+    display:inline-block;padding:.3rem 1rem;border-radius:999px;margin-bottom:1rem;font-size:.95rem;
+  }
+  .hero h1{
+    font-size:clamp(3rem,11vw,6.5rem);color:#fff;font-weight:700;
+    text-shadow:0 6px 0 rgba(27,58,91,.18);
+  }
+  .hero .lead{font-size:clamp(1.1rem,3.4vw,1.6rem);color:var(--sky-deep);font-weight:600;margin:.6rem 0 1.6rem;}
+  .fly-btn{
+    font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--sky-deep);
+    background:var(--sun);border:none;border-radius:999px;cursor:pointer;
+    padding:.85rem 2rem;box-shadow:0 6px 0 var(--sun-deep);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .fly-btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--sun-deep);}
+  .fly-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sun-deep);}
+  .fly-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+
+  /* sun */
+  .sun{position:absolute;top:6%;left:7%;width:120px;height:120px;z-index:2;}
+  .sun .rays{transform-box:fill-box;transform-origin:center;}
+  /* clouds */
+  .cloud{position:absolute;z-index:3;opacity:.95;will-change:transform;}
+  .c1{top:14%;width:160px;}
+  .c2{top:30%;width:110px;}
+  .c3{top:46%;width:200px;}
+  .c4{top:20%;width:130px;}
+  /* dunes */
+  .dunes{position:absolute;left:0;right:0;bottom:0;z-index:4;width:100%;display:block;}
+  /* hero plane */
+  .heroplane{position:absolute;z-index:5;top:7%;left:50%;width:200px;transform:translate(-50%,0);will-change:transform;}
+  .prop{transform-box:fill-box;transform-origin:center;}
+  .trail{opacity:0;}
+
+  /* ---------- Sections ---------- */
+  section{position:relative;padding:4.5rem 1.2rem;}
+  .wrap{max-width:1040px;margin:0 auto;}
+  .band-sand{background:linear-gradient(180deg,#f3e8c6, #ead9a8);}
+  .band-sky{background:linear-gradient(180deg,#dff2fc,#c6e8fa);}
+  .band-cloud{background:#fbfcfe;}
+  .kicker{font-family:var(--display);font-weight:600;color:var(--wood-deep);letter-spacing:.05em;text-transform:uppercase;font-size:.9rem;margin-bottom:.4rem;display:block;text-align:center;}
+  .section-title{font-size:clamp(2rem,6vw,3.2rem);text-align:center;color:var(--sky-deep);margin-bottom:2.2rem;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  /* brothers cards */
+  .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+  .person{
+    background:#fff;border-radius:24px;padding:1.6rem;text-align:center;
+    border:3px solid #fff;box-shadow:0 14px 30px rgba(23,48,73,.12);
+  }
+  .person .avatar{width:96px;height:96px;margin:0 auto .8rem;}
+  .person h3{font-size:1.6rem;color:var(--wood-deep);}
+  .person .role{font-weight:700;color:var(--sky-deep);margin-bottom:.4rem;}
+  .note{
+    margin-top:1.8rem;text-align:center;font-weight:600;color:var(--sky-deep);
+    background:rgba(255,255,255,.7);border-radius:18px;padding:1rem 1.2rem;max-width:640px;margin-left:auto;margin-right:auto;
+  }
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;}
+  .step{background:#fff;border-radius:24px;padding:1.5rem;text-align:center;box-shadow:0 12px 26px rgba(23,48,73,.10);}
+  .step .num{font-family:var(--display);font-weight:700;font-size:1.1rem;color:#fff;background:var(--grass);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;}
+  .step .pic{width:84px;height:84px;margin:0 auto .6rem;}
+  .step h3{font-size:1.25rem;margin-bottom:.4rem;color:var(--sky-deep);}
+
+  /* big day */
+  .bigday{text-align:center;}
+  .bigday .date-pill{display:inline-block;background:var(--sky-deep);color:#fff;font-family:var(--display);font-weight:600;padding:.5rem 1.4rem;border-radius:999px;margin-bottom:1.4rem;font-size:1.1rem;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:760px;margin:1.6rem auto;}
+  .stat{background:#fff;border-radius:24px;padding:1.4rem .6rem;box-shadow:0 12px 26px rgba(23,48,73,.12);}
+  .stat .big{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,8vw,3.4rem);color:var(--wood-deep);line-height:1;}
+  .stat .lab{font-weight:700;color:var(--sky-deep);font-size:.95rem;margin-top:.3rem;}
+  .bigday .closer{max-width:620px;margin:1.2rem auto 0;font-weight:600;color:var(--sky-deep);font-size:1.15rem;}
+
+  /* fun facts flip cards */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;}
+  .flip{background:none;border:none;padding:0;cursor:pointer;perspective:1000px;font-family:var(--body);height:200px;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;}
+  .flip.open .flip-inner{transform:rotateY(180deg);}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.3rem;text-align:center;box-shadow:0 12px 26px rgba(23,48,73,.12);}
+  .flip-front{background:var(--sun);color:var(--sky-deep);}
+  .flip-front .q{font-family:var(--display);font-weight:600;font-size:1.2rem;}
+  .flip-front .hint{font-size:.85rem;font-weight:700;opacity:.7;margin-top:.6rem;}
+  .flip-back{background:#fff;color:var(--ink);transform:rotateY(180deg);font-weight:600;}
+  .flip:focus-visible{outline:3px solid var(--sky-deep);outline-offset:4px;border-radius:24px;}
+
+  /* timeline */
+  .tl-track{display:flex;gap:1.2rem;overflow-x:auto;padding:1rem .4rem 2rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+  .tl-track::-webkit-scrollbar{height:10px;}
+  .tl-track::-webkit-scrollbar-thumb{background:var(--sky);border-radius:999px;}
+  .tl-card{scroll-snap-align:center;flex:0 0 240px;background:#fff;border-radius:24px;padding:1.4rem 1.2rem;text-align:center;box-shadow:0 12px 26px rgba(23,48,73,.12);border:3px solid #fff;}
+  .tl-card .yr{font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--wood-deep);}
+  .tl-card .plane{width:120px;height:70px;margin:.4rem auto .6rem;}
+  .tl-card h3{font-size:1.15rem;color:var(--sky-deep);margin-bottom:.4rem;}
+  .tl-card p{font-size:.95rem;margin:0;}
+  .tl-controls{display:flex;justify-content:center;gap:.8rem;margin-top:.4rem;}
+  .arrow{font-family:var(--display);font-weight:700;font-size:1.3rem;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;background:var(--sky-deep);color:#fff;box-shadow:0 5px 0 #0f2238;transition:transform .12s ease;}
+  .arrow:hover{transform:translateY(-2px);}
+  .arrow:active{transform:translateY(3px);box-shadow:0 2px 0 #0f2238;}
+  .arrow:focus-visible{outline:3px solid var(--sun);outline-offset:3px;}
+  .tl-hint{text-align:center;font-weight:600;color:var(--sky-deep);opacity:.7;margin-top:1rem;font-size:.95rem;}
+
+  /* footer */
+  footer{background:var(--sky-deep);color:#eaf4fb;text-align:center;padding:3rem 1.2rem;}
+  footer .fly{width:80px;height:50px;margin:0 auto .6rem;display:block;}
+  footer h3{font-size:1.6rem;margin-bottom:.4rem;}
+  footer p{margin:.2rem 0;opacity:.85;}
+  footer .credit{margin-top:1.2rem;display:inline-block;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:.7rem 1.3rem;}
+  footer .credit .who{font-family:var(--display);font-weight:600;font-size:1.15rem;color:#fff;}
+  footer .credit .cls{opacity:.9;font-weight:600;}
+
+  /* byline in hero */
+  .byline{margin-top:1.1rem;display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;
+    background:rgba(255,255,255,.75);color:var(--sky-deep);font-family:var(--display);font-weight:500;
+    padding:.45rem 1.1rem;border-radius:999px;font-size:1rem;}
+  .byline strong{font-weight:700;}
+
+  /* real photos */
+  .person .photo{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center top;
+    margin:0 auto .8rem;display:block;border:4px solid #fff;box-shadow:0 8px 18px rgba(23,48,73,.18);background:#dceefb;}
+  figure{margin:0;}
+  .photo-frame{max-width:720px;margin:2rem auto 0;background:#fff;border-radius:22px;padding:14px;box-shadow:0 16px 36px rgba(23,48,73,.18);border:3px solid #fff;}
+  .photo-frame img{width:100%;height:auto;border-radius:14px;display:block;}
+  .photo-frame figcaption{font-weight:600;color:var(--sky-deep);font-size:.9rem;margin-top:.7rem;opacity:.85;}
+
+  /* video */
+  .video-wrap{max-width:820px;margin:0 auto;background:#fff;border-radius:22px;padding:14px;box-shadow:0 16px 36px rgba(23,48,73,.18);border:3px solid #fff;}
+  .video-ratio{position:relative;width:100%;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#0b1a29;}
+  .video-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-ratio video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1a29;object-fit:contain;}
+  .video-cap{text-align:center;font-weight:600;color:var(--sky-deep);opacity:.8;margin-top:1rem;font-size:.95rem;}
+  .watch-intro{text-align:center;font-weight:600;color:var(--sky-deep);max-width:560px;margin:0 auto 2rem;font-size:1.1rem;}
+  .film-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+  .film{margin:0;background:#fff;border-radius:22px;padding:12px;box-shadow:0 14px 30px rgba(23,48,73,.16);border:3px solid #fff;}
+  .film .video-ratio{margin:0;}
+  .film figcaption{margin-top:.8rem;text-align:center;font-weight:600;color:var(--ink);font-size:.95rem;line-height:1.4;}
+  .film figcaption strong{color:var(--wood-deep);font-family:var(--display);font-size:1.05rem;}
+
+  /* ---------- Quiz ---------- */
+  .band-quiz{background:linear-gradient(180deg,#fff5dd,#ffe9b8);}
+  .quiz{max-width:680px;margin:0 auto;background:#fff;border-radius:28px;padding:1.8rem 1.6rem 2rem;box-shadow:0 18px 40px rgba(23,48,73,.16);border:3px solid #fff;}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;}
+  .quiz-count{font-family:var(--display);font-weight:600;color:var(--sky-deep);}
+  .quiz-score{font-family:var(--display);font-weight:700;color:var(--wood-deep);}
+  .runway-bar{position:relative;height:14px;background:#3c4148;border-radius:999px;margin-bottom:1.6rem;overflow:hidden;}
+  .runway-bar::after{content:"";position:absolute;top:50%;left:6px;right:6px;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#f5f5f0 0 10px,transparent 10px 22px);}
+  .runway-fill{position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,#7fb069,#9bd07f);border-radius:999px;transition:width .5s ease;}
+  .q-text{font-family:var(--display);font-weight:600;font-size:1.4rem;color:var(--ink);margin-bottom:1.2rem;line-height:1.25;}
+  .answers{display:grid;gap:.7rem;}
+  .answer{font-family:var(--body);font-weight:600;font-size:1.05rem;text-align:left;color:var(--ink);
+    background:#f3f7fb;border:2px solid #e2ecf5;border-radius:16px;padding:.85rem 1.1rem;cursor:pointer;
+    transition:transform .12s ease, background .15s ease, border-color .15s ease;display:flex;align-items:center;gap:.6rem;}
+  .answer:hover:not(:disabled){transform:translateY(-2px);background:#e9f3fb;border-color:var(--sky);}
+  .answer:focus-visible{outline:3px solid var(--sky-deep);outline-offset:2px;}
+  .answer .mark{margin-left:auto;font-size:1.2rem;opacity:0;}
+  .answer.correct{background:#e3f5e6;border-color:var(--grass);color:#2f6b3d;}
+  .answer.correct .mark{opacity:1;}
+  .answer.wrong{background:#fde6e6;border-color:#e69a9a;color:#9a3b3b;}
+  .answer.wrong .mark{opacity:1;}
+  .answer:disabled{cursor:default;}
+  .quiz-feedback{min-height:1.6rem;margin-top:1rem;font-weight:700;text-align:center;font-size:1.05rem;}
+  .quiz-feedback.good{color:var(--grass);}
+  .quiz-feedback.bad{color:#c0612e;}
+  .quiz-next{margin-top:1.2rem;text-align:center;}
+  .quiz-btn{font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--sky-deep);background:var(--sun);
+    border:none;border-radius:999px;padding:.7rem 1.8rem;cursor:pointer;box-shadow:0 5px 0 var(--sun-deep);transition:transform .12s ease,box-shadow .12s ease;}
+  .quiz-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--sun-deep);}
+  .quiz-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-deep);}
+  .quiz-btn:focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;}
+  .quiz-result{text-align:center;}
+  .quiz-result .plane-spin{width:120px;height:80px;margin:0 auto .4rem;}
+  .quiz-result h3{font-size:2rem;color:var(--wood-deep);margin-bottom:.4rem;}
+  .quiz-result .big-score{font-family:var(--display);font-weight:700;font-size:3rem;color:var(--sky-deep);line-height:1;margin:.4rem 0;}
+  .quiz-result p{font-weight:600;color:var(--ink);}
+  .hidden{display:none;}
+  @media (prefers-reduced-motion: no-preference){
+    .quiz-result.show .plane-spin{animation:loop 2.4s ease-in-out;}
+    @keyframes loop{0%{transform:translateX(-120px) rotate(0)}50%{transform:translateX(0) rotate(8deg)}100%{transform:translateX(0) rotate(0)}}
+  }
+
+  @media(max-width:560px){
+    .stats{grid-template-columns:1fr;max-width:320px;}
+    .hero{padding-top:7rem;}
+    .heroplane{top:3%;width:132px;}
+  }
+
+  /* ---------- Ambient motion (only when motion is welcome) ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    .heroplane{animation:bob 3.4s ease-in-out infinite;}
+    @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-14px)}}
+    .prop{animation:spin 1.1s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .sun .rays{animation:spin 26s linear infinite;}
+    .c1{animation:drift 38s linear infinite;}
+    .c2{animation:drift 30s linear infinite;}
+    .c3{animation:drift 52s linear infinite;}
+    .c4{animation:drift 44s linear infinite;}
+    @keyframes drift{from{transform:translateX(115vw)}to{transform:translateX(-260px)}}
+
+    /* take-off sequence */
+    .heroplane.flying{animation:takeoff 3.2s cubic-bezier(.3,.1,.3,1) forwards;}
+    @keyframes takeoff{
+      0%{transform:translate(-50%,0) rotate(0)}
+      18%{transform:translate(-50%,-10px) rotate(-6deg)}
+      100%{transform:translate(150vw,-220px) rotate(-12deg)}
+    }
+    .heroplane.flying .prop{animation:spin .25s linear infinite;}
+    .heroplane.flying .trail{animation:trailshow 3.2s ease forwards;}
+    @keyframes trailshow{0%{opacity:0}20%{opacity:1}100%{opacity:1}}
+  }
+
+  /* ---------- Extra animated elements ---------- */
+  .wrap{position:relative;z-index:1;}
+
+  /* scroll-progress runway under the header */
+  .scroll-runway{position:absolute;left:0;right:0;bottom:-3px;height:6px;background:#3c4148;overflow:hidden;}
+  .scroll-runway::before{content:"";position:absolute;top:50%;left:0;right:0;height:2px;transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,#f5f5f0 0 8px,transparent 8px 20px);opacity:.7;}
+  .scroll-plane{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);transition:left .12s linear;color:var(--sun);font-size:15px;line-height:1;will-change:left;}
+
+  /* ambient decoration layer inside sections */
+  .sky-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+  .sky-deco .cloud,.sky-deco .drift-plane{position:absolute;opacity:.85;}
+  .sky-deco .drift-plane{opacity:.5;}
+
+  /* hover lifts (always on — not motion-gated) */
+  .step{transition:transform .18s ease, box-shadow .18s ease;}
+  .step:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(23,48,73,.16);}
+  .person{transition:transform .18s ease, box-shadow .18s ease;}
+  .person:hover{transform:translateY(-5px);}
+  .tl-card{transition:transform .18s ease, box-shadow .18s ease;}
+  .tl-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(23,48,73,.18);}
+  .tl-card .plane{transition:transform .25s ease;}
+  .tl-card:hover .plane{transform:translateX(8px);}
+  .film{transition:transform .18s ease, box-shadow .18s ease;}
+  .film:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(23,48,73,.2);}
+
+  @media (prefers-reduced-motion: no-preference){
+    /* drifting clouds inside decorated sections */
+    .sky-deco .cloud{animation:driftLeft linear infinite;}
+    .sky-deco .drift-plane{animation:driftLeft linear infinite;}
+    @keyframes driftLeft{from{left:108%}to{left:-30%}}
+    /* floating step icons */
+    .step .pic{animation:floaty 3.4s ease-in-out infinite;}
+    .step:nth-child(2) .pic{animation-delay:.5s;}
+    .step:nth-child(3) .pic{animation-delay:1s;}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    /* gently hovering brother photos */
+    .person .photo{animation:floaty 4s ease-in-out infinite;}
+    .person:nth-child(2) .photo{animation-delay:.6s;}
+    /* a slow spin on the engine icon's spokes */
+    .spokes{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite;}
+    /* twinkle on the date pill */
+    .bigday .date-pill{animation:pulse 3s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <span class="brand"><span class="dot">✈</span> The First Flight</span>
+  <nav class="chips" aria-label="Jump to a part of the story">
+    <a class="chip" href="#story">The brothers</a>
+    <a class="chip" href="#learn">Learning to fly</a>
+    <a class="chip" href="#bigday">The big day</a>
+    <a class="chip" href="#watch">Watch</a>
+    <a class="chip" href="#facts">Fun facts</a>
+    <a class="chip" href="#time">Through time</a>
+    <a class="chip" href="#quiz">Quiz</a>
+  </nav>
+  <div class="scroll-runway" aria-hidden="true"><span class="scroll-plane" id="scrollPlane">✈</span></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="The first flight">
+  <!-- sun -->
+  <svg class="sun" viewBox="0 0 120 120" aria-hidden="true">
+    <g class="rays" fill="#ffd45e">
+      <circle cx="60" cy="60" r="30"/>
+      <g stroke="#ffd45e" stroke-width="7" stroke-linecap="round">
+        <line x1="60" y1="6" x2="60" y2="22"/>
+        <line x1="60" y1="98" x2="60" y2="114"/>
+        <line x1="6" y1="60" x2="22" y2="60"/>
+        <line x1="98" y1="60" x2="114" y2="60"/>
+        <line x1="22" y1="22" x2="33" y2="33"/>
+        <line x1="87" y1="87" x2="98" y2="98"/>
+        <line x1="22" y1="98" x2="33" y2="87"/>
+        <line x1="87" y1="33" x2="98" y2="22"/>
+      </g>
+    </g>
+    <circle cx="60" cy="60" r="22" fill="#f7b733"/>
+  </svg>
+
+  <!-- clouds -->
+  <svg class="cloud c1" viewBox="0 0 200 90" aria-hidden="true"><g fill="#fbfcfe"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  <svg class="cloud c2" viewBox="0 0 200 90" aria-hidden="true"><g fill="#fbfcfe"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  <svg class="cloud c3" viewBox="0 0 200 90" aria-hidden="true"><g fill="#fbfcfe"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  <svg class="cloud c4" viewBox="0 0 200 90" aria-hidden="true"><g fill="#fbfcfe"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+
+  <!-- the flyer -->
+  <svg class="heroplane" id="heroplane" viewBox="0 0 260 150" aria-label="A little biplane like the Wright Flyer">
+    <!-- dotted trail -->
+    <path class="trail" d="M-300 120 Q -150 95 0 110 T 250 95" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/>
+    <!-- tail -->
+    <path d="M18 70 L46 70 L40 50 L30 50 Z" fill="#b9692a"/>
+    <!-- wings -->
+    <rect x="60" y="44" width="150" height="12" rx="6" fill="#d98841"/>
+    <rect x="60" y="92" width="150" height="12" rx="6" fill="#d98841"/>
+    <!-- struts -->
+    <g stroke="#b9692a" stroke-width="6" stroke-linecap="round">
+      <line x1="78" y1="50" x2="78" y2="98"/>
+      <line x1="135" y1="50" x2="135" y2="98"/>
+      <line x1="192" y1="50" x2="192" y2="98"/>
+    </g>
+    <!-- body -->
+    <rect x="120" y="66" width="86" height="20" rx="10" fill="#f0f3f7"/>
+    <!-- pilot -->
+    <circle cx="150" cy="76" r="9" fill="#1b3a5b"/>
+    <circle cx="150" cy="74" r="3.4" fill="#ffd9b0"/>
+    <!-- nose + propeller -->
+    <rect x="200" y="70" width="14" height="12" rx="4" fill="#b9692a"/>
+    <g class="prop">
+      <ellipse cx="214" cy="76" rx="6" ry="30" fill="#5e6b73"/>
+      <circle cx="214" cy="76" r="7" fill="#2c3a42"/>
+    </g>
+  </svg>
+
+  <!-- dunes -->
+  <svg class="dunes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 Q 360 60 720 110 T 1440 100 L1440 220 L0 220 Z" fill="#ead9a8"/>
+    <path d="M0 160 Q 400 110 820 150 T 1440 150 L1440 220 L0 220 Z" fill="#e2c986"/>
+    <g stroke="#9aa642" stroke-width="5" stroke-linecap="round">
+      <line x1="180" y1="150" x2="172" y2="120"/><line x1="190" y1="150" x2="190" y2="116"/><line x1="200" y1="150" x2="208" y2="122"/>
+      <line x1="1080" y1="158" x2="1072" y2="128"/><line x1="1090" y1="158" x2="1090" y2="124"/><line x1="1100" y1="158" x2="1108" y2="130"/>
+    </g>
+  </svg>
+
+  <div class="hero-copy">
+    <span class="eyebrow">Kitty Hawk, North Carolina · 1903</span>
+    <h1>The First Flight</h1>
+    <p class="lead">How two brothers taught the whole world to fly.</p>
+    <button class="fly-btn" id="flyBtn" type="button">Make it fly! ✈</button>
+    <p class="byline">✈ A project by <strong>Taha Radiatorwala</strong> · Class 1E</p>
+  </div>
+</section>
+
+<!-- ================= BROTHERS ================= -->
+<section id="story" class="band-cloud">
+  <div class="sky-deco" aria-hidden="true">
+    <svg class="drift-plane" style="top:14%;width:90px;animation-duration:34s" viewBox="0 0 120 70"><rect x="20" y="30" width="80" height="6" rx="3" fill="#d98841"/><rect x="20" y="46" width="80" height="6" rx="3" fill="#d98841"/><g stroke="#b9692a" stroke-width="4"><line x1="38" y1="33" x2="38" y2="49"/><line x1="82" y1="33" x2="82" y2="49"/></g><circle cx="60" cy="42" r="5" fill="#1b3a5b"/></svg>
+  </div>
+  <div class="wrap reveal">
+    <span class="kicker">The inventors</span>
+    <h2 class="section-title">Meet the Wright Brothers</h2>
+    <div class="cards2">
+      <div class="person">
+        <img class="photo" loading="lazy" alt="Black-and-white portrait of Wilbur Wright" src="https://commons.wikimedia.org/wiki/Special:FilePath/Wilbur_Wright-crop.jpg?width=320">
+        <h3>Wilbur</h3>
+        <div class="role">The big brother (1867–1912)</div>
+        <p>Quiet, clever and full of big ideas. Wilbur loved reading and figuring out how things work.</p>
+      </div>
+      <div class="person">
+        <img class="photo" loading="lazy" alt="Black-and-white portrait of Orville Wright" src="https://commons.wikimedia.org/wiki/Special:FilePath/Orville_Wright_1905-crop.jpg?width=320">
+        <h3>Orville</h3>
+        <div class="role">The little brother (1871–1948)</div>
+        <p>Bold and full of energy. Orville loved building, tinkering and trying brave new things.</p>
+      </div>
+    </div>
+    <p class="note">🚲 The brothers ran a <strong>bicycle shop</strong> in Dayton, Ohio. They used the very same tools that fixed bikes to build a machine that could fly!</p>
+  </div>
+</section>
+
+<!-- ================= LEARNING ================= -->
+<section id="learn" class="band-sky">
+  <div class="sky-deco" aria-hidden="true">
+    <svg class="cloud" style="top:9%;width:120px;animation-duration:48s" viewBox="0 0 200 90"><g fill="#ffffff"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+    <svg class="cloud" style="top:16%;width:80px;animation-duration:64s;animation-delay:9s" viewBox="0 0 200 90"><g fill="#ffffff"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  </div>
+  <div class="wrap reveal">
+    <span class="kicker">Step by step</span>
+    <h2 class="section-title">How did they learn to fly?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <svg class="pic" viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke="#1b3a5b" stroke-width="4" stroke-linecap="round"><path d="M14 40q12-14 24 0q12-14 24 0"/><path d="M20 58q11-12 22 0q11-12 22 0"/></g></svg>
+        <h3>They watched the birds</h3>
+        <p>The brothers studied how birds tilt and twist their wings to turn and balance in the wind.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <svg class="pic" viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="38" width="64" height="7" rx="3" fill="#d98841"/><rect x="10" y="52" width="64" height="7" rx="3" fill="#d98841"/><g stroke="#b9692a" stroke-width="4"><line x1="26" y1="42" x2="26" y2="56"/><line x1="58" y1="42" x2="58" y2="56"/></g></svg>
+        <h3>They built gliders</h3>
+        <p>They tested wings without engines on the windy sand dunes of Kitty Hawk, again and again.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <svg class="pic" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="22" fill="none" stroke="#1b3a5b" stroke-width="5"/><g class="spokes" stroke="#7fb069" stroke-width="6" stroke-linecap="round"><line x1="42" y1="42" x2="42" y2="16"/><line x1="42" y1="42" x2="64" y2="54"/><line x1="42" y1="42" x2="20" y2="54"/></g><circle cx="42" cy="42" r="6" fill="#1b3a5b"/></svg>
+        <h3>They built an engine</h3>
+        <p>They made their own light engine and spinning propellers — just like fixing up a bicycle!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BIG DAY ================= -->
+<section id="bigday" class="band-sand">
+  <div class="wrap reveal bigday">
+    <span class="kicker">The moment everything changed</span>
+    <h2 class="section-title">The Big Day!</h2>
+    <span class="date-pill">17 December 1903</span>
+    <p style="max-width:620px;margin:0 auto;font-weight:600;color:#1b3a5b;">Orville climbed aboard the <strong>Wright Flyer</strong>, the engine roared, and the little plane lifted off the sand.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="big"><span data-count="12">0</span></div><div class="lab">seconds in the air</div></div>
+      <div class="stat"><div class="big"><span data-count="120">0</span></div><div class="lab">feet flown</div></div>
+      <div class="stat"><div class="big"><span data-count="4">0</span></div><div class="lab">flights that day</div></div>
+    </div>
+    <p class="closer">It was the first time a powered plane carried a person into the sky. The world would never be the same again. 🌍</p>
+    <figure class="photo-frame">
+      <img loading="lazy" alt="The Wright Flyer lifting off at Kitty Hawk on 17 December 1903, Orville flying and Wilbur running alongside" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Wright_Brothers_First_Heavier-than-air_Flight_-_GPN-2002-000128.jpg?width=900">
+      <figcaption>The very first flight, captured on camera at Kitty Hawk, 17 December 1903. Orville is flying; Wilbur runs alongside. (Photo: NASA / public domain)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section id="watch" class="band-sky">
+  <div class="sky-deco" aria-hidden="true">
+    <svg class="cloud" style="top:8%;width:110px;animation-duration:54s;animation-delay:4s" viewBox="0 0 200 90"><g fill="#ffffff"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  </div>
+  <div class="wrap reveal">
+    <span class="kicker">Press play</span>
+    <h2 class="section-title">Watch real flight films</h2>
+    <p class="watch-intro">These are real films from over 100 years ago! Press the play button on each one to watch. ✈</p>
+    <div class="film-grid">
+      <figure class="film">
+        <div class="video-ratio">
+          <iframe src="https://archive.org/embed/WrightBrothersFlight1909" title="Wright Brothers' military test flight, Fort Myer, 1909" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <figcaption><strong>1909 · The flying machine</strong><br>Watch a real Wright aeroplane take off and circle the field, filmed in 1909.</figcaption>
+      </figure>
+      <figure class="film">
+        <div class="video-ratio">
+          <video controls preload="metadata" playsinline poster="https://archive.org/download/CharlesLindbergTakesOff/CharlesLindbergTakesOff.thumbs/CharlesLindbergTakesOff_000005.jpg">
+            <source src="https://archive.org/download/CharlesLindbergTakesOff/CharlesLindbergTakesOff_512kb.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="https://archive.org/details/CharlesLindbergTakesOff" target="_blank" rel="noopener">Watch it here</a>.
+          </video>
+        </div>
+        <figcaption><strong>1927 · Across the ocean</strong><br>Charles Lindbergh takes off in the Spirit of St. Louis to fly across the Atlantic — all alone!</figcaption>
+      </figure>
+      <figure class="film">
+        <div class="video-ratio">
+          <iframe src="https://archive.org/embed/40844c-chuck-yeager-sound-barrier-flight-vwr" title="Chuck Yeager breaks the sound barrier in the Bell X-1, 1947" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <figcaption><strong>1947 · Faster than sound</strong><br>Just over 40 years later, a rocket plane flew faster than sound for the very first time!</figcaption>
+      </figure>
+    </div>
+    <p class="video-cap" style="opacity:.7;">These films are very old and very short, so they look black-and-white and a little flickery — that's how cameras worked back then!</p>
+  </div>
+</section>
+
+<!-- ================= FUN FACTS ================= -->
+<section id="facts" class="band-cloud">
+  <div class="wrap reveal">
+    <span class="kicker">Tap a card to flip it</span>
+    <h2 class="section-title">Fun Facts</h2>
+    <div class="facts">
+      <button class="flip" type="button"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="q">Who flew first?</div><div class="hint">tap me</div></div>
+        <div class="flip-face flip-back">They flipped a coin! Wilbur won, but his first try didn't lift off — so Orville flew first.</div>
+      </div></button>
+      <button class="flip" type="button"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="q">How many people watched?</div><div class="hint">tap me</div></div>
+        <div class="flip-face flip-back">Only five people saw the very first flight in person. A tiny crowd for a giant moment!</div>
+      </div></button>
+      <button class="flip" type="button"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="q">What was the longest flight?</div><div class="hint">tap me</div></div>
+        <div class="flip-face flip-back">Later that same day, Wilbur flew for 59 seconds and travelled 852 feet!</div>
+      </div></button>
+      <button class="flip" type="button"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="q">Where did the idea come from?</div><div class="hint">tap me</div></div>
+        <div class="flip-face flip-back">From birds! Watching wingtips bend in the wind helped them learn how to steer a plane.</div>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section id="time" class="band-sky">
+  <div class="sky-deco" aria-hidden="true">
+    <svg class="cloud" style="top:10%;width:100px;animation-duration:58s" viewBox="0 0 200 90"><g fill="#ffffff"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+    <svg class="cloud" style="top:18%;width:70px;animation-duration:72s;animation-delay:12s" viewBox="0 0 200 90"><g fill="#ffffff"><ellipse cx="70" cy="55" rx="55" ry="33"/><ellipse cx="120" cy="45" rx="45" ry="32"/><ellipse cx="150" cy="62" rx="38" ry="26"/></g></svg>
+  </div>
+  <div class="wrap reveal">
+    <span class="kicker">From sand dunes to the sky</span>
+    <h2 class="section-title">How flying changed over the years</h2>
+    <div class="tl-track" id="track">
+      <div class="tl-card">
+        <div class="yr">1903</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><rect x="20" y="30" width="80" height="6" rx="3" fill="#d98841"/><rect x="20" y="46" width="80" height="6" rx="3" fill="#d98841"/><g stroke="#b9692a" stroke-width="4"><line x1="38" y1="33" x2="38" y2="49"/><line x1="82" y1="33" x2="82" y2="49"/></g><circle cx="60" cy="42" r="5" fill="#1b3a5b"/></svg>
+        <h3>The Wright Flyer</h3>
+        <p>The very first powered flight — just 12 seconds long.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1909</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M16 40 L92 38 L104 35 L92 33 L16 38 Z" fill="#c2702f"/><rect x="40" y="24" width="6" height="30" rx="3" fill="#8a98a2"/><path d="M18 40 L8 30 L8 50 Z" fill="#c2702f"/></svg>
+        <h3>Across the Channel</h3>
+        <p>Louis Blériot flew between France and England over the sea.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1927</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M14 40 L96 37 L108 35 L96 33 L14 37 Z" fill="#7fb069"/><path d="M44 20 L64 37 L44 37 Z" fill="#5f8a4f"/><circle cx="104" cy="35" r="6" fill="#2c3a42"/></svg>
+        <h3>Alone across the Atlantic</h3>
+        <p>Charles Lindbergh flew solo all the way across the ocean.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1932</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M14 40 L96 37 L108 35 L96 33 L14 37 Z" fill="#e26d8a"/><path d="M44 20 L66 37 L44 37 Z" fill="#b84e69"/><circle cx="104" cy="35" r="6" fill="#2c3a42"/></svg>
+        <h3>Amelia Earhart</h3>
+        <p>The first woman to fly solo across the Atlantic Ocean.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1947</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 40 L86 36 L110 33 L86 31 L10 36 Z" fill="#5a6b88"/><path d="M44 24 L74 36 L44 36 Z" fill="#3d4a63"/><path d="M86 36 L102 44 L86 40 Z" fill="#3d4a63"/></svg>
+        <h3>Faster than sound</h3>
+        <p>A plane flew faster than sound itself for the very first time!</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1969</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 40 Q12 32 30 32 L98 33 L114 36 L98 39 L30 40 Q12 40 8 40 Z" fill="#3a7ca5"/><path d="M40 33 L60 16 L70 33 Z" fill="#2e6384"/><path d="M84 33 L96 44 L84 39 Z" fill="#2e6384"/><circle cx="26" cy="36" r="2.5" fill="#fff"/><circle cx="40" cy="36" r="2.5" fill="#fff"/><circle cx="54" cy="36" r="2.5" fill="#fff"/></svg>
+        <h3>The jumbo jet</h3>
+        <p>The giant Boeing 747 could carry hundreds of people at once.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">1976</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 40 L92 34 L116 36 L92 38 L6 40 Z" fill="#dde6ee"/><path d="M40 34 L66 18 L72 34 Z" fill="#b8c6d6"/><path d="M82 38 L96 48 L82 42 Z" fill="#b8c6d6"/></svg>
+        <h3>Concorde</h3>
+        <p>A pointy passenger jet that zoomed faster than sound.</p>
+      </div>
+      <div class="tl-card">
+        <div class="yr">Today</div>
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 40 Q12 33 28 33 L96 34 L114 37 L96 40 L28 41 Q12 41 8 40 Z" fill="#4a90d9"/><path d="M42 34 L64 18 L74 34 Z" fill="#356fb0"/><path d="M86 34 L100 22 L104 34 Z" fill="#356fb0"/><path d="M88 40 L100 50 L88 44 Z" fill="#356fb0"/></svg>
+        <h3>All over the world</h3>
+        <p>Planes fly everywhere every day — and rockets even reach space! 🚀</p>
+      </div>
+    </div>
+    <div class="tl-controls">
+      <button class="arrow" id="tlPrev" type="button" aria-label="Scroll back in time">‹</button>
+      <button class="arrow" id="tlNext" type="button" aria-label="Scroll forward in time">›</button>
+    </div>
+    <p class="tl-hint">Swipe or use the arrows to travel through time →</p>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="band-quiz">
+  <div class="wrap reveal">
+    <span class="kicker">Test your knowledge</span>
+    <h2 class="section-title">Flight Quiz!</h2>
+    <div class="quiz" id="quizCard">
+      <div id="quizPlay">
+        <div class="quiz-top">
+          <span class="quiz-count" id="qCount">Question 1 of 5</span>
+          <span class="quiz-score" id="qScore">⭐ 0</span>
+        </div>
+        <div class="runway-bar"><div class="runway-fill" id="qFill"></div></div>
+        <div class="q-text" id="qText">Question goes here</div>
+        <div class="answers" id="qAnswers"></div>
+        <div class="quiz-feedback" id="qFeedback" aria-live="polite"></div>
+        <div class="quiz-next"><button class="quiz-btn hidden" id="qNext" type="button">Next ✈</button></div>
+      </div>
+      <div id="quizResult" class="quiz-result hidden">
+        <svg class="plane-spin" viewBox="0 0 120 80" aria-hidden="true"><rect x="20" y="34" width="80" height="7" rx="3" fill="#d98841"/><rect x="20" y="50" width="80" height="7" rx="3" fill="#d98841"/><g stroke="#b9692a" stroke-width="5"><line x1="40" y1="37" x2="40" y2="54"/><line x1="80" y1="37" x2="80" y2="54"/></g><circle cx="60" cy="46" r="6" fill="#1b3a5b"/></svg>
+        <h3 id="rTitle">Great flying!</h3>
+        <div class="big-score" id="rScore">0 / 5</div>
+        <p id="rMsg">You're on your way to becoming a pilot!</p>
+        <div class="quiz-next"><button class="quiz-btn" id="qAgain" type="button">Play again 🔁</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <svg class="fly" viewBox="0 0 120 70" aria-hidden="true"><rect x="20" y="30" width="80" height="6" rx="3" fill="#ffd45e"/><rect x="20" y="46" width="80" height="6" rx="3" fill="#ffd45e"/><g stroke="#fff" stroke-width="4"><line x1="38" y1="33" x2="38" y2="49"/><line x1="82" y1="33" x2="82" y2="49"/></g><circle cx="60" cy="42" r="5" fill="#fff"/></svg>
+  <h3>The First Flight — Wright Brothers, 1903</h3>
+  <p>From a beach in Kitty Hawk to the whole wide sky.</p>
+  <p>Made with ✈ for a Year 1 project.</p>
+  <div class="credit">
+    <div class="who">Taha Radiatorwala</div>
+    <div class="cls">Class 1E</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target);} });
+    },{threshold:.15});
+    reveals.forEach(function(r){ ro.observe(r); });
+  } else {
+    reveals.forEach(function(r){ r.classList.add('visible'); });
+  }
+
+  /* count-up stats */
+  function countUp(el){
+    var target = +el.getAttribute('data-count'), start = null, dur = 1200;
+    if(reduce){ el.textContent = target; return; }
+    function tick(t){
+      if(!start) start = t;
+      var p = Math.min((t-start)/dur, 1);
+      el.textContent = Math.round(target * (0.5 - Math.cos(Math.PI*p)/2));
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var statsWrap = document.getElementById('stats');
+  if(statsWrap){
+    if('IntersectionObserver' in window){
+      var so = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            e.target.querySelectorAll('[data-count]').forEach(countUp);
+            so.unobserve(e.target);
+          }
+        });
+      },{threshold:.4});
+      so.observe(statsWrap);
+    } else {
+      statsWrap.querySelectorAll('[data-count]').forEach(countUp);
+    }
+  }
+
+  /* make it fly */
+  var btn = document.getElementById('flyBtn'),
+      plane = document.getElementById('heroplane');
+  if(btn && plane){
+    btn.addEventListener('click', function(){
+      if(reduce){
+        plane.animate([{transform:'translate(-50%,0)'},{transform:'translate(140vw,-180px)'}],
+          {duration:1400, easing:'ease-in', fill:'forwards'}).onfinish = function(){
+            plane.style.transform=''; 
+        };
+        return;
+      }
+      plane.classList.remove('flying');
+      void plane.offsetWidth;            /* restart the animation */
+      plane.classList.add('flying');
+    });
+    plane.addEventListener('animationend', function(e){
+      if(e.animationName === 'takeoff'){ plane.classList.remove('flying'); }
+    });
+  }
+
+  /* flip cards */
+  document.querySelectorAll('.flip').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('open'); });
+  });
+
+  /* timeline arrows */
+  var track = document.getElementById('track');
+  function scrollBy(dir){ if(track) track.scrollBy({left: dir*260, behavior:'smooth'}); }
+  var p = document.getElementById('tlPrev'), n = document.getElementById('tlNext');
+  if(p) p.addEventListener('click', function(){ scrollBy(-1); });
+  if(n) n.addEventListener('click', function(){ scrollBy(1); });
+
+  /* scroll-progress plane */
+  var scrollPlane = document.getElementById('scrollPlane'), ticking = false;
+  function updatePlane(){
+    var doc = document.documentElement;
+    var max = (doc.scrollHeight - doc.clientHeight) || 1;
+    var pct = Math.min(Math.max(window.scrollY / max, 0), 1) * 100;
+    if(scrollPlane) scrollPlane.style.left = pct + "%";
+    ticking = false;
+  }
+  if(scrollPlane){
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(updatePlane); ticking = true; }
+    }, {passive:true});
+    updatePlane();
+  }
+
+  /* ---------- Quiz ---------- */
+  var QUIZ = [
+    { q:"Where did the Wright Brothers make their first flight?",
+      a:["Kitty Hawk, North Carolina","Paris, France","On the Moon","London, England"], correct:0 },
+    { q:"In which year did they first fly?",
+      a:["1903","2003","1850","Last week"], correct:0 },
+    { q:"How long did the very first flight last?",
+      a:["12 seconds","12 hours","12 days","A whole year"], correct:0 },
+    { q:"What did the brothers run before building planes?",
+      a:["A bicycle shop","A bakery","A zoo","A space station"], correct:0 },
+    { q:"How did the brothers get their ideas for flying?",
+      a:["By watching birds","By reading comics","By asking a wizard","By taking a nap"], correct:0 }
+  ];
+  var qi = 0, score = 0, answered = false;
+  var elPlay = document.getElementById('quizPlay'),
+      elResult = document.getElementById('quizResult'),
+      elCount = document.getElementById('qCount'),
+      elScore = document.getElementById('qScore'),
+      elFill  = document.getElementById('qFill'),
+      elText  = document.getElementById('qText'),
+      elAns   = document.getElementById('qAnswers'),
+      elFb    = document.getElementById('qFeedback'),
+      elNext  = document.getElementById('qNext');
+
+  var CHEERS = ["Nice flying! ✈","You got it! 🎉","Brilliant! ⭐","Correct! 🛩️","Spot on! 👍"];
+  var OOPS   = ["Not quite — keep going!","Good try! ✈","Almost! You'll get the next one."];
+
+  function renderQuestion(){
+    if(!elPlay) return;
+    answered = false;
+    var item = QUIZ[qi];
+    elCount.textContent = "Question " + (qi+1) + " of " + QUIZ.length;
+    elScore.textContent = "⭐ " + score;
+    elFill.style.width = (qi/QUIZ.length*100) + "%";
+    elText.textContent = item.q;
+    elFb.textContent = ""; elFb.className = "quiz-feedback";
+    elNext.classList.add('hidden');
+    elNext.textContent = (qi === QUIZ.length-1) ? "See my score 🏁" : "Next ✈";
+    elAns.innerHTML = "";
+    var opts = item.a.map(function(text, idx){ return { text:text, correct: idx === item.correct }; });
+    for(var k = opts.length-1; k > 0; k--){ var j = Math.floor(Math.random()*(k+1)); var tmp = opts[k]; opts[k] = opts[j]; opts[j] = tmp; }
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = "button"; b.className = "answer";
+      if(o.correct){ b.dataset.correct = "1"; }
+      b.innerHTML = '<span></span><span class="mark" aria-hidden="true"></span>';
+      b.firstChild.textContent = o.text;
+      b.addEventListener('click', function(){ choose(o.correct, b); });
+      elAns.appendChild(b);
+    });
+  }
+  function choose(isCorrect, btn){
+    if(answered) return;
+    answered = true;
+    var buttons = elAns.querySelectorAll('.answer');
+    buttons.forEach(function(b){ b.disabled = true; });
+    var correctBtn = Array.prototype.filter.call(buttons, function(b){ return b.dataset.correct === "1"; })[0];
+    correctBtn.classList.add('correct');
+    correctBtn.querySelector('.mark').textContent = "✓";
+    if(isCorrect){
+      score++;
+      elScore.textContent = "⭐ " + score;
+      elFb.textContent = CHEERS[qi % CHEERS.length];
+      elFb.className = "quiz-feedback good";
+    } else {
+      btn.classList.add('wrong');
+      btn.querySelector('.mark').textContent = "✗";
+      elFb.textContent = OOPS[qi % OOPS.length];
+      elFb.className = "quiz-feedback bad";
+    }
+    elFill.style.width = ((qi+1)/QUIZ.length*100) + "%";
+    elNext.classList.remove('hidden');
+    elNext.focus();
+  }
+  function nextQuestion(){
+    if(qi < QUIZ.length-1){ qi++; renderQuestion(); }
+    else { showResult(); }
+  }
+  function showResult(){
+    elPlay.classList.add('hidden');
+    elResult.classList.remove('hidden');
+    void elResult.offsetWidth;
+    elResult.classList.add('show');
+    document.getElementById('rScore').textContent = score + " / " + QUIZ.length;
+    var title = document.getElementById('rTitle'), msg = document.getElementById('rMsg');
+    if(score === QUIZ.length){ title.textContent = "You're a flight expert! 🏆"; msg.textContent = "Perfect score! The Wright Brothers would be proud."; }
+    else if(score >= 3){ title.textContent = "Great flying! ✈"; msg.textContent = "You really know your aviation history."; }
+    else { title.textContent = "Good take-off! 🛫"; msg.textContent = "Read the story again and have another go — you'll soar!"; }
+  }
+  function restart(){
+    qi = 0; score = 0;
+    elResult.classList.add('hidden'); elResult.classList.remove('show');
+    elPlay.classList.remove('hidden');
+    renderQuestion();
+  }
+  if(elPlay){
+    elNext.addEventListener('click', nextQuestion);
+    document.getElementById('qAgain').addEventListener('click', restart);
+    renderQuestion();
+  }
+})();
+</script>
+</body>
+</html>
